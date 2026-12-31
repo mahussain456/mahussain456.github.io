@@ -86,4 +86,4 @@ If you move to a custom domain, update these in `index.html`:
 
 - Email (`m.ahmedhussain9@gmail.com`) is visible in the page, so spam bots can find it. If that becomes a problem, swap the email link for a contact form.
 - Instagram uses `@decodedaisimplified` (check it opens the right profile). YouTube is `@aidecodedoffice`.
-- The Gem Agency screenshot was taken from the running local app on 29 Oct 2026. The Gem Agency shot shows project names (e.g. "Tech Support"). Retake it with demo data if any are real client names.
+- The Gem Agency screenshot is the real dashboard with invented demo data, so its label says "demo data". To retake it, run `node design-history/tools/agency-demo.mjs` (kept on this computer only) and open http://127.0.0.1:5190. It never touches the real agency database.
