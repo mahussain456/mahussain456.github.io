@@ -1,6 +1,6 @@
 # Ahmed Hussain — Portfolio
 
-A one-page portfolio for Ahmed Hussain: GlobalSync AI, Gem Content Engine, Gem Agency and Gem Autopilot, plus a live AI news feed.
+A one-page portfolio for Ahmed Hussain: GlobalSync AI, Gem Business Tycoon, Gem System Repair, Gem Content Engine and Gem Agency, plus a live AI news feed.
 
 It's a static site with no build step and no dependencies. Open `index.html` in a browser and it works.
 
@@ -29,13 +29,17 @@ It's a static site with no build step and no dependencies. Open `index.html` in 
 
 **Change fonts:** headings use Bodoni Moda (`--display`) and body text uses Hanken Grotesk (`--sans`). Both load from Google Fonts in the `<head>` of `index.html`.
 
-**Replace a product screenshot:** save a 1440×900 image over the matching file in `assets/` (`shot-globalsync.webp`, `shot-engine.webp`, `shot-agency.webp`, `shot-autopilot.webp`). WebP keeps the page fast. To convert an image:
+**Replace a product screenshot:** save a 1440×900 image over the matching file in `assets/` (`shot-globalsync.webp`, `shot-engine.webp`, `shot-agency.webp`, `shot-repair.webp`; `shot-tycoon.webp` is 1440×810). WebP keeps the page fast. To convert an image:
 
 ```bash
 ffmpeg -i screenshot.png -c:v libwebp -quality 82 assets/shot-globalsync.webp
 ```
 
-**Add a project:** copy one `<article class="glass proj ...">` block in `index.html`, then change the logo, name, screenshot and bullets. The accent color comes from the class: `c1` gold, `c2` coral, `c3` violet, `c4` teal.
+**Add a project:** copy one `<article class="glass proj ...">` block in `index.html`, then change the logo, name, screenshot and bullets. The accent color comes from the class: `c1` gold, `c2` coral, `c3` violet, `c4` teal, `c5` lime, `c6` sky.
+
+**Replace a project film:** save an MP4 over `assets/video-tycoon.mp4` or `assets/video-repair.mp4` (1280 px wide, under about 12 MB). It downloads only when a visitor presses play. If the length changes, update the "Watch…" label in `index.html`.
+
+**Keep the StellarHub credit:** Gem System Repair is built on StellarHub (GPLv3), so its card must keep that line.
 
 **Add TikTok:** the TikTok icon is still defined in the page (`#tt`) but isn't shown. Add this line to the social row:
 
@@ -81,4 +85,4 @@ If you move to a custom domain, update these in `index.html`:
 
 - Email (`m.ahmedhussain9@gmail.com`) is visible in the page, so spam bots can find it. If that becomes a problem, swap the email link for a contact form.
 - Instagram uses `@decodedaisimplified` (check it opens the right profile). YouTube is `@aidecodedoffice`.
-- Screenshots of Gem Agency and Gem Autopilot were taken from the running local apps on 29 Oct 2026. The Gem Agency shot shows project names (e.g. "Tech Support"). Retake it with demo data if any are real client names.
+- The Gem Agency screenshot was taken from the running local app on 29 Oct 2026. The Gem Agency shot shows project names (e.g. "Tech Support"). Retake it with demo data if any are real client names.

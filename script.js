@@ -54,3 +54,17 @@ if (matchMedia('(pointer:fine)').matches) {
     });
   });
 }
+
+// Project films: swap the screenshot for the player on click, so nothing downloads until someone asks for it.
+// Without JavaScript the link simply opens the video file.
+document.querySelectorAll('.play').forEach(link => link.addEventListener('click', e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;   // let people open it in a new tab
+  e.preventDefault();
+  const v = document.createElement('video');
+  Object.assign(v, { src: link.href, controls: true, playsInline: true });
+  v.setAttribute('aria-label', link.dataset.film);
+  document.querySelectorAll('.film video').forEach(o => o.pause());
+  link.parentElement.replaceChildren(v);
+  v.focus();
+  v.play().catch(() => {});   // if autoplay is refused, the controls are there
+}));

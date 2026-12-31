@@ -1,7 +1,7 @@
 :root{
  --bg:#050d0a;--bg2:#0a1a14;
  --txt:#ecf3ef;--soft:#b7c9bf;--mute:#86a093;
- --teal:#3ee0b0;--gold:#d9b979;--coral:#ff9f82;--violet:#a99bff;
+ --teal:#3ee0b0;--gold:#d9b979;--coral:#ff9f82;--violet:#a99bff;--lime:#b5e36b;--sky:#7cc7ff;
  --hair:rgba(255,255,255,.08);
  --r-xl:32px;--r-lg:22px;--r-md:14px;
  --ease:cubic-bezier(.16,1,.3,1);
@@ -123,7 +123,7 @@ h2{font-weight:400;font-size:clamp(40px,4.8vw,68px);line-height:1;letter-spacing
 .does li svg.i{width:16px;height:16px;color:var(--c);margin-top:4px}
 .stack{display:flex;gap:6px;flex-wrap:wrap}
 .stack span{font-size:13px;padding:5px 11px;border-radius:999px;color:var(--soft);background:rgba(255,255,255,.045);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
-.c1{--c:var(--gold)}.c2{--c:var(--coral)}.c3{--c:var(--violet)}.c4{--c:var(--teal)}
+.c1{--c:var(--gold)}.c2{--c:var(--coral)}.c3{--c:var(--violet)}.c4{--c:var(--teal)}.c5{--c:var(--lime)}.c6{--c:var(--sky)}
 
 /* live AI news */
 .news{padding:8px}
@@ -281,3 +281,16 @@ h2{font-weight:400;font-size:clamp(40px,4.8vw,68px);line-height:1;letter-spacing
 /* portrait card leans toward the pointer */
 .motion .portrait{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .7s var(--ease)}
 .motion .portrait img{transform:translate(var(--px,0px),var(--py,0px)) scale(1.03);transform-origin:50% 100%;transition:transform .7s var(--ease)}
+
+/* project films: the screenshot is the poster; script.js swaps in the player on click */
+.film{position:relative;background:#050d0a}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.play{position:absolute;inset:0;display:grid;place-items:center}
+.play span{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:600;font-size:16px;color:var(--txt);
+ background:rgba(5,13,10,.82);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(217,185,121,.6),0 14px 34px -8px rgba(0,0,0,.75);
+ transition:background .3s,transform .4s var(--ease)}
+.play svg.b{color:var(--gold)}
+.play:hover span,.play:focus-visible span{background:rgba(5,13,10,.95);transform:scale(1.04)}
+.play:focus-visible{outline-offset:-4px}
+.does .credit{font-size:14px;line-height:1.5;color:var(--mute);margin-top:14px}
+@media (max-width:560px){.play span{padding:11px 16px;font-size:14px}}

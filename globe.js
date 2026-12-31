@@ -20,7 +20,7 @@
   const RAD = Math.PI / 180;
   const D = 3.4;                              // camera distance, in globe radii
   const RS = D / Math.sqrt(D * D - 1);        // silhouette radius after perspective
-  const TEAL = [.24, .88, .69], GOLD = [.85, .73, .47], CORAL = [1, .62, .51], VIOLET = [.66, .61, 1], MINT = [.62, .9, .8];
+  const TEAL = [.24, .88, .69], GOLD = [.85, .73, .47], CORAL = [1, .62, .51], VIOLET = [.66, .61, 1], LIME = [.71, .89, .42], SKY = [.49, .78, 1], MINT = [.62, .9, .8];
 
   // ---------- land dots ----------
   const bits = Uint8Array.from(atob(LAND), c => c.charCodeAt(0));
@@ -64,7 +64,8 @@
     { R: 1.17, inc: .55, node: .4, w: .42, ph: 0, col: GOLD },
     { R: 1.26, inc: -.9, node: 2.1, w: -.33, ph: 2, col: CORAL },
     { R: 1.35, inc: 1.15, node: 3.6, w: .27, ph: 4, col: VIOLET },
-    { R: 1.44, inc: -.35, node: 5.2, w: -.22, ph: 1, col: TEAL }
+    { R: 1.22, inc: 1.5, node: 1.2, w: .37, ph: 3, col: LIME },
+    { R: 1.40, inc: -1.2, node: 4.4, w: -.29, ph: 5, col: SKY }
   ].map(s => ({ ...s,
     u: [Math.cos(s.node), 0, Math.sin(s.node)],
     v: [-Math.sin(s.node) * Math.cos(s.inc), Math.sin(s.inc), Math.cos(s.node) * Math.cos(s.inc)] }));
@@ -204,15 +205,16 @@ void main(){
   // ---------- where the globe sits for each section ----------
   // ax, ay: centre as a fraction of the viewport. r: radius as a fraction of the shorter side.
   const pose = (ax, ay, r, col, dim, arc, act) => ({ ax, ay, r, col, dim, arc, act });
-  const EVEN = [.65, .65, .65, .65], solo = k => [0, 1, 2, 3].map(i => i === k ? 1 : .18);
+  const EVEN = SAT.map(() => .65), solo = k => SAT.map((s, i) => i === k ? 1 : .18);
   // Headings and their intro lines sit on the bare backdrop, so each heading stop parks the globe in a far corner.
   const WIDE = [
-    [null, pose(.735, .34, .40, TEAL, 1, 1, [.45, .45, .45, .45])],
+    [null, pose(.735, .34, .40, TEAL, 1, 1, SAT.map(() => .45))],
     ['#work .sh', pose(1.04, .04, .36, TEAL, .8, .7, EVEN)],
     ['.proj.c1', pose(1.03, .52, .60, GOLD, .8, .8, solo(0))],
+    ['.proj.c5', pose(-.03, .50, .60, LIME, .8, .8, solo(3))],
+    ['.proj.c6', pose(1.03, .50, .60, SKY, .8, .8, solo(4))],
     ['.proj.c2', pose(-.03, .50, .60, CORAL, .8, .8, solo(1))],
     ['.proj.c3', pose(1.03, .50, .60, VIOLET, .8, .8, solo(2))],
-    ['.proj.c4', pose(-.03, .50, .60, TEAL, .8, .8, solo(3))],
     ['#news .sh', pose(-.02, .98, .46, TEAL, .8, 1.2, EVEN)],
     ['#news .news', pose(1.03, .50, .50, TEAL, .85, 1.6, EVEN)],
     ['#skills .sh', pose(1.02, 1.06, .42, TEAL, .8, 1, EVEN)],
@@ -223,9 +225,10 @@ void main(){
     [null, pose(.72, .93, .70, TEAL, .8, .8, EVEN)],
     ['#work .sh', pose(1.1, .08, .60, TEAL, .6, .7, EVEN)],
     ['.proj.c1', pose(1.08, .5, .9, GOLD, .6, .8, solo(0))],
+    ['.proj.c5', pose(-.08, .5, .9, LIME, .6, .8, solo(3))],
+    ['.proj.c6', pose(1.08, .5, .9, SKY, .6, .8, solo(4))],
     ['.proj.c2', pose(-.08, .5, .9, CORAL, .6, .8, solo(1))],
     ['.proj.c3', pose(1.08, .5, .9, VIOLET, .6, .8, solo(2))],
-    ['.proj.c4', pose(-.08, .5, .9, TEAL, .6, .8, solo(3))],
     ['#news .sh', pose(-.1, 1.0, .7, TEAL, .55, 1.2, EVEN)],
     ['#news .news', pose(1.08, .5, .8, TEAL, .6, 1.4, EVEN)],
     ['#skills .sh', pose(1.1, 1.05, .7, TEAL, .55, 1, EVEN)],
