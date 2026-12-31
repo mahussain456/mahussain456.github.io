@@ -1,6 +1,6 @@
 # Ahmed Hussain — Portfolio
 
-A one-page portfolio for Ahmed Hussain: GlobalSync AI, Gem Business Tycoon, Gem System Repair, Gem Content Engine and Gem Agency, plus a live AI news feed.
+A personal portfolio for Ahmed Hussain: GlobalSync AI, Gem Business Tycoon, Gem System Repair, Gem Content Engine and Gem Agency, plus a live AI news feed.
 
 It's a static site with no build step and no dependencies. Open `index.html` in a browser and it works.
 
@@ -9,6 +9,7 @@ It's a static site with no build step and no dependencies. Open `index.html` in 
 | File | What it is |
 |---|---|
 | `index.html` | All the page content: text, links, projects, contact |
+| `projects/` | Five dedicated project case studies, linked from the homepage and sitemap |
 | `styles.css` | The look: colors, fonts, liquid-glass panels, layout |
 | `script.js` | The live AI news feed, and the glass highlight that follows the mouse |
 | `globe.js` | The 3D globe behind the page (WebGL, no libraries): continents as light dots, city arcs, one satellite per product. It moves between sections as you scroll |
